@@ -63,6 +63,7 @@ Most family apps force you to choose between rigid corporate project boards and 
           </ul>
         </li>
         <li>Click any day (or <strong>Today</strong>) to open the full Day Schedule sheet.</li>
+        <li><strong>Read-Only TV Calendar &amp; Hub APIs</strong> (<code>GET /api/calendar/tv-feed</code>, <code>GET/POST /api/tv/hub</code>): Bearer-token-authenticated endpoints for LAN TV homepages (such as LG C2 Home) exposing only <code>FAMILY</code>-visible events, dated shared lists (with remote item check-off), room door states, upcoming meals, recurring birthdays, and public holidays — never private or adults-only entries.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -148,7 +149,7 @@ Open **`http://localhost:3000`** (or your chosen port) to either **Create House*
 - **Database & ORM**: SQLite via `@libsql/client` + Drizzle ORM (`./data/domus.db`)
 - **Validation & Security**: Zod, Node `crypto.scryptSync` password hashing, HMAC-SHA256 signed HTTP-only cookies
 - **Weather**: Live local conditions via [Open-Meteo](https://open-meteo.com/) (no API key required)
-- **Testing**: Vitest (`tests/rbac.test.ts`, `tests/schedule.test.ts`)
+- **Testing**: Vitest (`tests/rbac.test.ts`, `tests/schedule.test.ts`, `tests/tv-calendar-feed.test.ts`, `tests/tv-hub.test.ts`)
 
 ---
 
@@ -170,7 +171,7 @@ src/
 │   ├── WallPaintModal.tsx    # 12 paints, custom mixer, 6 patterns & photo wallpaper upload
 │   └── MiniaturePicker.tsx   # Universal 20-miniature 2.5D icon picker
 ├── db/                   # Drizzle schema & auto-migrating SQLite connection
-└── lib/                  # Auth, RBAC, scheduling, holidays, miniatures, wallPaint, validation
+└── lib/                  # Auth, RBAC, scheduling, holidays, tv-calendar-feed, tv-hub, miniatures, wallPaint, validation
 ```
 
 ---
